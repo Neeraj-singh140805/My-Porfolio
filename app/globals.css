@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #050505;
+  --graphite: #17191D;
+  --gunmetal: #454A50;
+  --surface: #17191D;
+  --silver: #AEB4BC;
+  --chrome: #E1E4E8;
+  --pure-white: #FFFFFF;
+  --primary-text: #FFFFFF;
+  --muted-text: #AEB4BC;
+
+  --background: #050505;
+  --foreground: #FFFFFF;
+  --card: #17191D;
+  --card-foreground: #FFFFFF;
+  --border: rgba(225, 228, 232, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: #050505;
+}
+
+body {
+  background-color: var(--void);
+  color: var(--primary-text);
+  font-family: var(--font-sans), "Space Grotesk", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Precision Industrial Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #454A50;
+  border-radius: 9999px;
+  border: 1px solid rgba(225, 228, 232, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #AEB4BC;
+}
+
+/* Metallic Surface & Chrome Gradients */
+.forge-metal-panel {
+  background: linear-gradient(135deg, rgba(23, 25, 29, 0.94) 0%, rgba(5, 5, 5, 0.98) 100%);
+  border: 1px solid rgba(225, 228, 232, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 40px rgba(0, 0, 0, 0.88);
+}
+
+.forge-chrome-text {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E1E4E8 48%, #AEB4BC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.forge-blue-gradient {
+  background: linear-gradient(135deg, #AEB4BC 0%, #FFFFFF 100%);
+}
+
+.forge-editorial-heading {
+  font-size: clamp(2.75rem, 8vw, 7.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-weight: 900;
+}
+
+/* Subtle Technical Grid Overlay */
+.forge-tech-grid {
+  background-image: linear-gradient(to right, rgba(225, 228, 232, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(225, 228, 232, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(225, 228, 232, 0.25);
+  color: #FFFFFF;
+}
+
+/* High-Contrast Accessible Keyboard Focus */
+:focus-visible {
+  outline: 2px solid #E1E4E8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

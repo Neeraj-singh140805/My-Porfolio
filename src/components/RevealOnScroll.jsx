@@ -3,7 +3,7 @@ import { motion, useInView, useAnimation } from "framer-motion";
 
 export const RevealOnScroll = ({ children, className = "" }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
   const mainControls = useAnimation();
 
   useEffect(() => {
@@ -16,13 +16,12 @@ export const RevealOnScroll = ({ children, className = "" }) => {
     <motion.div
       ref={ref}
       variants={{
-        hidden: { opacity: 0, y: 100, scale: 0.9, rotateX: -20, rotateY: 10 },
-        visible: { opacity: 1, y: 0, scale: 1, rotateX: 0, rotateY: 0 },
+        hidden: { opacity: 0, y: 32, filter: "blur(4px)" },
+        visible: { opacity: 1, y: 0, filter: "blur(0px)" },
       }}
       initial="hidden"
       animate={mainControls}
-      transition={{ duration: 0.8, ease: [0.17, 0.55, 0.55, 1], delay: 0.1 }}
-      style={{ perspective: 1000 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
       className={className}
     >
       {children}
